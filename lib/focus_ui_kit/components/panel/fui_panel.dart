@@ -329,6 +329,9 @@ class _FUIPanelState extends State<FUIPanel> {
     }
 
     return FUIPane(
+      width: widget.width,
+      height: widget.height,
+      constraints: widget.constraints,
       paneController: paneCtrl,
       fuiColorScheme: widget.fuiColorScheme,
       padding: EdgeInsets.zero,
