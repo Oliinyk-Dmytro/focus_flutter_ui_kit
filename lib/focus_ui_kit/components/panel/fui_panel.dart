@@ -304,9 +304,8 @@ class _FUIPanelState extends State<FUIPanel> {
       );
     } else {
       contentList.add(
-        Expanded(
+        Flexible(
           child: Container(
-            alignment: Alignment.topLeft,
             padding: widget.contentPadding ?? FUIPanelTheme.panelContentPadding,
             child: widget.content,
           ),
@@ -352,6 +351,7 @@ class _FUIPanelState extends State<FUIPanel> {
       spinnerRotationAniDuration: widget.spinnerRotationAniDuration,
       spinnerRotationAniCurve: widget.spinnerRotationAniCurve,
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.start,
         children: contentList,
       ),
