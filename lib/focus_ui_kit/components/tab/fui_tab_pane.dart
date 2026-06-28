@@ -83,6 +83,7 @@ class _FUITabPaneState extends State<FUITabPane> {
     switch (widget.fuiTabHeadPosition) {
       case FUITabHeadPosition.topRight:
         w = Column(
+          mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
@@ -93,6 +94,7 @@ class _FUITabPaneState extends State<FUITabPane> {
         break;
       case FUITabHeadPosition.bottomRight:
         w = Column(
+          mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.end,
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
@@ -103,6 +105,7 @@ class _FUITabPaneState extends State<FUITabPane> {
         break;
       case FUITabHeadPosition.leftTop:
         w = FUIRow(
+          mainAxisSize: MainAxisSize.min,
           children: [
             headSection,
             contentSection,
@@ -111,6 +114,7 @@ class _FUITabPaneState extends State<FUITabPane> {
         break;
       case FUITabHeadPosition.rightTop:
         w = Row(
+          mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.end,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -121,6 +125,7 @@ class _FUITabPaneState extends State<FUITabPane> {
         break;
       case FUITabHeadPosition.leftBottom:
         w = FUIRow(
+          mainAxisSize: MainAxisSize.min,
           children: [
             headSection,
             contentSection,
@@ -129,6 +134,7 @@ class _FUITabPaneState extends State<FUITabPane> {
         break;
       case FUITabHeadPosition.rightBottom:
         w = Row(
+          mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.end,
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
@@ -139,6 +145,7 @@ class _FUITabPaneState extends State<FUITabPane> {
         break;
       case FUITabHeadPosition.bottomLeft:
         w = Column(
+          mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.end,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -150,6 +157,7 @@ class _FUITabPaneState extends State<FUITabPane> {
       case FUITabHeadPosition.topLeft:
       default:
         w = FUIColumn(
+          mainAxisSize: MainAxisSize.min,
           children: [
             headSection,
             contentSection,
@@ -274,7 +282,7 @@ class _FUITabPaneState extends State<FUITabPane> {
   }
 
   Widget _buildTabContentView() {
-    return Expanded(
+    return Flexible(
       child: _FUITabContentView(
         fuiTabPaneController: tpCtrl,
         fuiTabItems: widget.fuiTabItems,
