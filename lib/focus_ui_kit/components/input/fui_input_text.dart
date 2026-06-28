@@ -207,6 +207,9 @@ class _FUIInputTextState extends State<FUIInputText> with FUIInputMixin, FUIColo
               margin: EdgeInsets.zero,
               decoration: BoxDecoration(
                 color: widget.sideIconBackgroundColor ?? fuiColors.shade1,
+                borderRadius: BorderRadius.horizontal(
+                  left: FUIInputTheme.circularBorderRadius,
+                ),
                 border: Border(
                   right: BorderSide(
                     color: containerBorderColor,
@@ -255,6 +258,9 @@ class _FUIInputTextState extends State<FUIInputText> with FUIInputMixin, FUIColo
             margin: EdgeInsets.zero,
             decoration: BoxDecoration(
               color: widget.sideIconBackgroundColor ?? fuiColors.shade1,
+              borderRadius: BorderRadius.horizontal(
+                right: FUIInputTheme.circularBorderRadius,
+              ),
               border: Border(
                 left: BorderSide(
                   color: containerBorderColor,

@@ -10,6 +10,7 @@ abstract class FUIInputTheme {
   static const double sizeSideIcon = 20;
   static const double sizeContainerBorderThickness = 1;
   static const BorderRadius sizeBorderRadius = BorderRadius.all(Radius.circular(5));
+  static const Radius circularBorderRadius = Radius.circular(5);
 
   static const double sizeDatePickerDialogWidth = 310;
   static const double sizeDatePopupWidth = 310;
