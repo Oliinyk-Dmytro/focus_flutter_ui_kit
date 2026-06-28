@@ -282,8 +282,16 @@ class _FUITabPaneState extends State<FUITabPane> {
   }
 
   Widget _buildTabContentView() {
+    final ValueKey? widgetKey = widget.key as ValueKey?;
+    Key? childKey;
+
+    if (widgetKey != null) {
+      childKey = ValueKey("${widgetKey.value?.toString()}_ContentView");
+    }
+
     return Flexible(
       child: _FUITabContentView(
+        key: childKey,
         fuiTabPaneController: tpCtrl,
         fuiTabItems: widget.fuiTabItems,
         aniGKey: aniGKey,
