@@ -22,6 +22,7 @@ class FUIInputText extends StatefulWidget {
   final FUIInputStatusType fuiInputStatusType;
   final String? fuiInputStatusText;
   final Widget? sideIcon;
+  final EdgeInsets? sideIconPadding;
   final FUIInputSideIconPosition fuiInputSideIconPosition;
   final Color? sideIconBackgroundColor;
   final TextCapitalization textCapitalization;
@@ -92,6 +93,7 @@ class FUIInputText extends StatefulWidget {
     this.fuiInputStatusType = FUIInputStatusType.normal,
     this.fuiInputStatusText,
     this.sideIcon,
+    this.sideIconPadding,
     this.fuiInputSideIconPosition = FUIInputSideIconPosition.right,
     this.sideIconBackgroundColor,
     this.textCapitalization = TextCapitalization.none,

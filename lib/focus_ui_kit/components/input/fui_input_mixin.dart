@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:focus_flutter_ui_kit/focus_ui_kit/util/dynamic_extension.dart';
 
 import '../../exports.dart';
 
@@ -23,7 +24,8 @@ mixin FUIInputMixin {
   bool? isPopoverOrDialogShow;
   FUIInputStatusType inputStatusType = FUIInputStatusType.normal;
   String? inputStatusText;
-  FUIInputLabelShrinkController labelShrinkCtrl = FUIInputLabelShrinkController(false);
+  FUIInputLabelShrinkController labelShrinkCtrl =
+      FUIInputLabelShrinkController(false);
 
   initOtherTextInputRelatedComponents(Key fuiInputLabelKey, dynamic widget) {
     isReadOnly = widget.readOnly;
@@ -52,15 +54,16 @@ mixin FUIInputMixin {
       // Absorb
     }
 
-    textEditingController =
-        widget.textEditingController ?? TextEditingController(text: initialValue);
+    textEditingController = widget.textEditingController ??
+        TextEditingController(text: initialValue);
     textEditingController.addListener(() {
       discernTitleResize(widget);
     });
   }
 
   initTextEditingControllerForSelect(dynamic widget) {
-    textEditingController = widget.textEditingController ?? TextEditingController();
+    textEditingController =
+        widget.textEditingController ?? TextEditingController();
     textEditingController.addListener(() {
       discernTitleResize(widget);
     });
@@ -93,8 +96,9 @@ mixin FUIInputMixin {
       if (focusNode.hasFocus) {
         // Happens only for 1st time focus
         if (!isFocused && widget.selectAllOnFocus) {
-          textEditingController.selection =
-              TextSelection(baseOffset: 0, extentOffset: textEditingController.value.text.length);
+          textEditingController.selection = TextSelection(
+              baseOffset: 0,
+              extentOffset: textEditingController.value.text.length);
         }
 
         isFocused = true;
@@ -142,7 +146,9 @@ mixin FUIInputMixin {
 
     if (widget.sideIcon != null) {
       return Container(
-        padding: FUIInputTheme.paddingSideIconContainer,
+        padding: DynamicX.tryField<EdgeInsets>(
+                widget, (widget) => widget.sideIconPadding) ??
+            FUIInputTheme.paddingSideIconContainer,
         alignment: Alignment.center,
         child: IconTheme.merge(
           data: IconThemeData(
