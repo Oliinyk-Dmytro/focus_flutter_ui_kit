@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:line_awesome_flutter/line_awesome_flutter.dart';
 import 'package:oktoast/oktoast.dart';
 
 import '../../exports.dart';
@@ -19,7 +18,7 @@ class FUIToast2 with FUIToastMixin, FUIColorMixin {
     double sideIconSize = FUIToastTheme.toast12FontSize,
     FUIToastIconPosition? fuiToastIconPosition = FUIToastIconPosition.left,
     EdgeInsets sideIconPadding = FUIToastTheme.toast12SideIconPadding,
-    IconData closeIcon = LineAwesomeIcons.times_solid,
+    IconData closeIcon = Icons.close,
     EdgeInsets closeIconPadding = FUIToastTheme.toast12CloseIconPadding,
     Color? backgroundColor,
     Duration? duration,
